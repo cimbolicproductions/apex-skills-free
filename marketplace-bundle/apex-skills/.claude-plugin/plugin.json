@@ -1,0 +1,20 @@
+{
+  "name": "apex-skills",
+  "displayName": "Apex Skills",
+  "version": "1.0.0",
+  "description": "74 production ready Agent Skills for Claude, covering copywriting, SEO, local business operations, SaaS building, Claude Code workflows, marketplace selling, and appliance work. One install gives Claude the full Apex Skills free library: plain instructions it loads when your task matches, with no servers, no accounts, and no code phoning home.",
+  "author": {
+    "name": "Apex Skills"
+  },
+  "license": "MIT",
+  "homepage": "https://apexskills.dev",
+  "repository": "https://github.com/cimbolicproductions/apex-skills-free",
+  "keywords": [
+    "seo",
+    "copywriting",
+    "local-business",
+    "saas",
+    "workflows",
+    "editing"
+  ]
+}

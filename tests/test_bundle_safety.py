@@ -168,7 +168,7 @@ class AppCompatibility(unittest.TestCase):
 
     def test_plugins_use_the_default_skills_folder(self):
         market = json.loads(self.generated[".claude-plugin/marketplace.json"])
-        self.assertEqual(len(market["plugins"]), bundle.PRODUCT_COUNT)
+        self.assertEqual(len(market["plugins"]), bundle.PRODUCT_COUNT + 1)
         for plugin in market["plugins"]:
             base = plugin["source"].removeprefix("./")
             manifest = json.loads(self.generated[f"{base}/.claude-plugin/plugin.json"])
@@ -176,6 +176,24 @@ class AppCompatibility(unittest.TestCase):
             self.assertNotIn("skills", manifest)
             self.assertNotIn("—", manifest["description"])
             self.assertTrue(any(p.startswith(f"{base}/skills/") for p in self.generated))
+
+    def test_all_in_one_plugin_copies_installed_skill_bytes(self):
+        market = json.loads(self.generated[".claude-plugin/marketplace.json"])
+        entry = market["plugins"][-1]
+        self.assertEqual(entry["name"], "apex-skills")
+        prefix = entry["source"].removeprefix("./") + "/"
+        source_skills = {
+            path.split("/", 2)[2]: content
+            for path, content in self.generated.items()
+            if path.startswith("plugins/") and path.split("/", 2)[2].startswith("skills/")
+        }
+        bundle_skills = {
+            path.removeprefix(prefix): content
+            for path, content in self.generated.items()
+            if path.startswith(prefix + "skills/")
+        }
+        self.assertEqual(bundle_skills, source_skills)
+        self.assertEqual(sum(path.count("/") == 2 and path.endswith("/SKILL.md") for path in bundle_skills), 74)
 
     def test_each_directory_plugin_has_a_readable_listing_and_license(self):
         market = json.loads(self.generated[".claude-plugin/marketplace.json"])

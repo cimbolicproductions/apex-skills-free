@@ -373,7 +373,29 @@ def prepare(source):
     require({p["id"] for p in products if p["license"] == APEX_LICENSE} == LEGACY_PRODUCTS, "License scope differs from approved legacy inventory")
     require(set(RENAMED_SKILLS.values()) <= all_skills, "A skill rename no longer applies")
     require(applied_fixes == set(CONTENT_FIXES), "A text fix no longer applies")
-    generated[".claude-plugin/marketplace.json"] = json_bytes({"name": "apex-skills-free", "owner": {"name": "Apex Skills"}, "metadata": {"description": "67 free AI agent skill files and packs", "version": PLUGIN_VERSION}, "plugins": plugins})
+    bundle_dir = "marketplace-bundle/apex-skills"
+    bundle_payloads = {}
+    for payload in payloads:
+        path = payload["path"]
+        relative = path.split("/", 2)[2]
+        if relative.startswith("skills/") or path.startswith("plugins/context-vault/_shared/"):
+            require(relative not in bundle_payloads, f"Bundle path collision: {relative}")
+            bundle_payloads[relative] = generated[path]
+
+    for name in (".claude-plugin/plugin.json", "README.md"):
+        path = ROOT / bundle_dir / name
+        require(path.is_file() and not path.is_symlink(), f"Missing bundle metadata: {name}")
+        bundle_payloads[name] = path.read_bytes()
+    bundle_payloads["LICENSE"] = (ROOT / "licenses/MIT.txt").read_bytes()
+    bundle_payloads["LICENSE-APEX.md"] = (ROOT / "licenses/APEX-PERSONAL-COMMERCIAL.md").read_bytes()
+
+    manifest = json.loads(bundle_payloads[".claude-plugin/plugin.json"])
+    description = manifest["description"]
+    require(manifest["name"] == "apex-skills", "Unexpected bundle plugin name")
+    require(isinstance(description, str) and 0 < len(description) <= 500, "Invalid bundle description")
+    plugins.append({"name": manifest["name"], "source": f"./{bundle_dir}", "description": description})
+    generated.update({f"{bundle_dir}/{relative}": content for relative, content in bundle_payloads.items()})
+    generated[".claude-plugin/marketplace.json"] = json_bytes({"name": "apex-skills-free", "owner": {"name": "Apex Skills"}, "metadata": {"description": "67 free AI agent skill files and packs, plus the all-in-one Apex Skills plugin", "version": PLUGIN_VERSION}, "plugins": plugins})
     generated["CATALOG.md"] = ("\n".join(catalog) + "\n").encode("utf-8")
     generated["PROVENANCE.json"] = json_bytes({
         "formatVersion": 2,
@@ -397,7 +419,7 @@ def verify_tree(root, generated):
         require(path.is_file() and not path.is_symlink(), f"Missing file or symlink: {relative}")
         require(path.read_bytes() == expected, f"Changed file: {relative}")
     # Fail on stale products, support files or manifests rather than deleting them.
-    for directory in ("plugins", "products", "source", ".claude-plugin", DESKTOP_DIR):
+    for directory in ("plugins", "products", "source", ".claude-plugin", DESKTOP_DIR, "marketplace-bundle"):
         for path in (root / directory).rglob("*"):
             require(not path.is_symlink(), f"Unexpected symlink: {path}")
             if path.is_file():

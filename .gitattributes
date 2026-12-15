@@ -1,5 +1,6 @@
 * text=auto eol=lf
 plugins/** -text
+marketplace-bundle/apex-skills/** -text
 desktop/** -text
 products/** -text
 source/** -text
