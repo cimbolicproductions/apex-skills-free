@@ -52,7 +52,7 @@ Then use `/apex-anti-slop:anti-slop` with a draft. With GitHub SSH access set up
 |---|---|
 | [`desktop/`](desktop/) | One upload-ready ZIP for each of the 74 skills |
 | [`plugins/`](plugins/) | The same skills as 67 plugins, one per product, for the marketplace |
-| [`products/`](products/) | The 67 original downloads, unchanged |
+| [`products/`](products/) | The 67 original downloads, unchanged except one corrected install line in Brand Voice Engine |
 
 [START-HERE.md](START-HERE.md) walks through a first skill. [CATALOG.md](CATALOG.md) lists every skill with its download links.
 

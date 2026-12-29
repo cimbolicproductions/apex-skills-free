@@ -2,10 +2,12 @@
 
 All 67 product files and packs are free for personal and commercial use under
 the licenses mapped in [LICENSE.md](LICENSE.md) and [PROVENANCE.json](PROVENANCE.json).
-The original downloads in `products/` keep their exact bytes. The install
-copies in `plugins/` and `desktop/` change only the skill name and description
-metadata the Claude apps require, plus one install line in the MIT Brand Voice
-Engine guide, and each one carries its license.
+The original downloads in `products/` keep their exact bytes, except the MIT
+Brand Voice Engine download, whose guide now starts Claude Code with plain
+`claude` instead of turning off its approval prompts. Its original hash is kept
+in [PROVENANCE.json](PROVENANCE.json). The install copies in `plugins/` and
+`desktop/` change only the skill name and description metadata the Claude apps
+require, and each one carries its license.
 
 ## Existing MIT products
 
@@ -17,8 +19,9 @@ and the AEO pack carries five related copies. The original AEO
 MIT permits redistribution and sale subject to its notice requirements.
 Historical prose in the Brand Voice Engine README says MIT and also asks
 readers not to resell the skill. For MIT-designated material, the MIT grant
-governs without an additional resale restriction. That original README is
-preserved as provenance; no rights already granted by MIT are removed.
+governs without an additional resale restriction. That README's original hash
+is recorded in PROVENANCE.json, and its launch line was later corrected; no
+rights already granted by MIT are removed.
 
 ## Legacy products covered by the Apex license
 

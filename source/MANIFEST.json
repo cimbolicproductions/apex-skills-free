@@ -545,8 +545,8 @@
       "filename": "brand-voice-engine.zip",
       "kind": "catalog",
       "hidden": true,
-      "sha256": "2f43327f190b9863474bd13be6e2b11c9f8bb31064a22c05164c652c0f570d54",
-      "sizeBytes": 10133
+      "sha256": "d05852fb879d088a5e57c88f81b144c3b6726d461bada050daaf6e5de88d2120",
+      "sizeBytes": 10123
     },
     {
       "id": "tweet-builder",

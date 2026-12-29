@@ -136,7 +136,7 @@ class AppCompatibility(unittest.TestCase):
                 self.assertNotIn(b"dangerously-skip-permissions", installed)
             else:
                 self.assertEqual(bundle.split_frontmatter(installed)[1], bundle.split_frontmatter(source)[1])
-        self.assertEqual(changed, 24)
+        self.assertEqual(changed, 23)
 
     def test_no_install_copy_tells_users_to_skip_approvals(self):
         for path, content in self.generated.items():
@@ -207,6 +207,44 @@ class AppCompatibility(unittest.TestCase):
                 for link in re.findall(r"\]\(([^)]+)\)", readme):
                     if "://" not in link and not link.startswith("#"):
                         self.assertIn(f"{base}/{link}", self.generated)
+
+
+
+class BrandVoiceSafeLaunch(unittest.TestCase):
+    """No shipped product copy may tell users to start Claude with permission prompts off."""
+
+    BAD = (b"dangerously-skip-permissions", b"bypasspermissions", b"bypass-permissions", b"bypass permissions")
+
+    def scan(self, label, data, hits, readmes):
+        if data[:2] == b"PK":
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for name in z.namelist():
+                    self.scan(f"{label}!{name}", z.read(name), hits, readmes)
+            return
+        for bad in self.BAD:
+            if bad in data.lower():
+                hits.append(f"{label}: contains {bad.decode()}")
+        if label.endswith("brand-voice-engine.zip!README.md"):
+            readmes.append(label)
+            if b"2. Open Claude Code in your terminal: `claude`" not in data:
+                hits.append(f"{label}: safe launch line missing")
+
+    def test_products_and_source_bundle_use_plain_claude_launch(self):
+        root = bundle.ROOT
+        hits, readmes = [], []
+        for path in sorted((root / "products").iterdir()):
+            self.scan(f"products/{path.name}", path.read_bytes(), hits, readmes)
+        self.scan("source/Apex-Skills-Free-Bundle.zip", (root / bundle.SOURCE_FILE).read_bytes(), hits, readmes)
+        self.assertEqual(hits, [])
+        self.assertEqual(len(readmes), 2)
+
+    def test_correction_record_keeps_original_hash_as_history(self):
+        provenance = json.loads((bundle.ROOT / "PROVENANCE.json").read_text())
+        records = [c for c in provenance["sourceCorrections"] if c["product"] == "brand-voice-engine"]
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["originalSha256"], "2f43327f190b9863474bd13be6e2b11c9f8bb31064a22c05164c652c0f570d54")
+        current = (bundle.ROOT / "products/brand-voice-engine.zip").read_bytes()
+        self.assertEqual(records[0]["correctedSha256"], bundle.digest(current))
 
 
 if __name__ == "__main__":

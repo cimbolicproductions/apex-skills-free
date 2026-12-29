@@ -1,6 +1,7 @@
 """Package the approved free bundle for Claude Code, the Claude apps and Codex.
 
-products/ keeps every verified original download byte for byte. plugins/ and
+products/ keeps every verified original download byte for byte, except the
+Brand Voice Engine correction recorded in SOURCE_CORRECTIONS. plugins/ and
 desktop/ hold install copies: each skill sits in skills/<name>/, and a SKILL.md
 gets only the frontmatter changes the Claude apps require (a name and
 description, no reserved words, a description within the limit). Instruction
@@ -18,7 +19,7 @@ import stat
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_SHA256 = "25f4b3cfe105525d0261181f15eef61ce697aa47e0aa4a3d9bae6f4327f5700e"
+SOURCE_SHA256 = "536a4131061db25e84d4ffea4e44e29c312fb2bad09e1ab964a22d0d7eb2eff6"
 SOURCE_URL = "https://apexskills.dev/api/free-bundle"
 SOURCE_FILE = "source/Apex-Skills-Free-Bundle.zip"
 REPO_URL = "https://github.com/cimbolicproductions/apex-skills-free"
@@ -84,12 +85,24 @@ PACK_DESCRIPTIONS = {
 # Install-copy text fixes, keyed by (product, member). Each applies only while
 # the original still holds the old text exactly once; otherwise the build fails
 # so an obsolete fix gets removed. MIT products only.
-CONTENT_FIXES = {
-    ("brand-voice-engine", "README.md"): (
-        b"2. Open Claude Code in your terminal: `claude --dangerously-skip-permissions`",
-        b"2. Open Claude Code in your terminal: `claude`",
-    ),
-}
+CONTENT_FIXES = {}
+
+# Corrections made to product bytes after publication. The original hashes are
+# kept here as history; the current hashes are the corrected files.
+SOURCE_CORRECTIONS = [
+    {
+        "product": "brand-voice-engine",
+        "path": "products/brand-voice-engine.zip",
+        "member": "README.md",
+        "change": "Install step 2 now starts Claude Code with plain `claude` instead of `claude --dangerously-skip-permissions`.",
+        "originalSha256": "2f43327f190b9863474bd13be6e2b11c9f8bb31064a22c05164c652c0f570d54",
+        "correctedSha256": "d05852fb879d088a5e57c88f81b144c3b6726d461bada050daaf6e5de88d2120",
+        "originalMemberSha256": "2a9f4285a662e1109d6736d8ee7e75486b6385ccb104d974ca2e82720c53ae2c",
+        "correctedMemberSha256": "54144c77a6227d0753ac720623db5adbc8b76610bfdfe4454108c12b0ea5fe45",
+        "originalSourceSha256": "25f4b3cfe105525d0261181f15eef61ce697aa47e0aa4a3d9bae6f4327f5700e",
+        "correctedSourceSha256": SOURCE_SHA256,
+    },
+]
 
 DESKTOP_DIR = "desktop"
 ZIP_DATE = (2000, 1, 1, 0, 0, 0)
@@ -263,7 +276,7 @@ def prepare(source):
         "",
         "- **Claude desktop app or claude.ai:** download a skill from the Desktop upload column, then go to **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**. On Pro, Max, Team or Enterprise you can instead add the whole marketplace once. See [START HERE](START-HERE.md).",
         "- **Claude Code:** add this marketplace, then run `/plugin install <plugin>@apex-skills-free`.",
-        "- **Original download:** the untouched file from the Apex free bundle. The install copies add only the name and description fields the apps require, plus one install-step fix in the Brand Voice Engine guide.",
+        "- **Original download:** the file from the Apex free bundle. The Brand Voice Engine download is corrected so its guide starts Claude Code with plain `claude`. The install copies add only the name and description fields the apps require.",
         "",
         "| Product | Desktop upload | Claude Code plugin | Skills | Original download |",
         "| --- | --- | --- | --- | --- |",
@@ -405,7 +418,8 @@ def prepare(source):
         "productCount": PRODUCT_COUNT,
         "registeredWorkflowCount": len(all_skills),
         "pathNormalization": "ZIP backslashes become forward slashes. Install copies place each skill in plugins/<product>/skills/<name>/ and pack-level files at the plugin root.",
-        "installChanges": "products/ holds the original bytes. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+        "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+        "sourceCorrections": SOURCE_CORRECTIONS,
         "products": products,
         "payloads": payloads,
         "desktopArchives": archives,
@@ -425,6 +439,8 @@ def verify_tree(root, generated):
             if path.is_file():
                 require(path.relative_to(root).as_posix() in generated, f"Unlisted file: {path}")
     provenance = json.loads(generated["PROVENANCE.json"])
+    for correction in SOURCE_CORRECTIONS:
+        require(digest(generated[correction["path"]]) == correction["correctedSha256"], f"Correction record is stale: {correction['path']}")
     return {"products": PRODUCT_COUNT, "skills": provenance["registeredWorkflowCount"], "payloadFiles": len(provenance["payloads"]), "desktopArchives": len(provenance["desktopArchives"]), "generatedFiles": len(generated), "sourceSha256": SOURCE_SHA256}
 
 

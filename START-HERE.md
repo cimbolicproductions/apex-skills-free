@@ -64,7 +64,7 @@ Install only the one you need, then run it with your task:
 
 ## Keep the files together
 
-Some skills come with scripts, references or templates. Each ZIP in [`desktop/`](desktop/) already holds everything its skill needs plus its license, so upload or unzip the whole ZIP. [`products/`](products/) keeps the 67 original downloads unchanged.
+Some skills come with scripts, references or templates. Each ZIP in [`desktop/`](desktop/) already holds everything its skill needs plus its license, so upload or unzip the whole ZIP. [`products/`](products/) keeps the 67 original downloads unchanged, except one corrected install line in Brand Voice Engine.
 
 All products permit personal and commercial use. Existing MIT products retain
 their MIT permissions; 13 legacy products use an Apex license that permits
