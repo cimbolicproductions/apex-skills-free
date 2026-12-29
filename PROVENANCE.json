@@ -1,12 +1,26 @@
 {
   "formatVersion": 2,
   "sourceUrl": "https://apexskills.dev/api/free-bundle",
-  "sourceSha256": "25f4b3cfe105525d0261181f15eef61ce697aa47e0aa4a3d9bae6f4327f5700e",
-  "sourceSizeBytes": 227143,
+  "sourceSha256": "536a4131061db25e84d4ffea4e44e29c312fb2bad09e1ab964a22d0d7eb2eff6",
+  "sourceSizeBytes": 227133,
   "productCount": 67,
   "registeredWorkflowCount": 74,
   "pathNormalization": "ZIP backslashes become forward slashes. Install copies place each skill in plugins/<product>/skills/<name>/ and pack-level files at the plugin root.",
-  "installChanges": "products/ holds the original bytes. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+  "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+  "sourceCorrections": [
+    {
+      "product": "brand-voice-engine",
+      "path": "products/brand-voice-engine.zip",
+      "member": "README.md",
+      "change": "Install step 2 now starts Claude Code with plain `claude` instead of `claude --dangerously-skip-permissions`.",
+      "originalSha256": "2f43327f190b9863474bd13be6e2b11c9f8bb31064a22c05164c652c0f570d54",
+      "correctedSha256": "d05852fb879d088a5e57c88f81b144c3b6726d461bada050daaf6e5de88d2120",
+      "originalMemberSha256": "2a9f4285a662e1109d6736d8ee7e75486b6385ccb104d974ca2e82720c53ae2c",
+      "correctedMemberSha256": "54144c77a6227d0753ac720623db5adbc8b76610bfdfe4454108c12b0ea5fe45",
+      "originalSourceSha256": "25f4b3cfe105525d0261181f15eef61ce697aa47e0aa4a3d9bae6f4327f5700e",
+      "correctedSourceSha256": "536a4131061db25e84d4ffea4e44e29c312fb2bad09e1ab964a22d0d7eb2eff6"
+    }
+  ],
   "products": [
     {
       "id": "browser-automation",
@@ -1333,8 +1347,8 @@
       "filename": "brand-voice-engine.zip",
       "kind": "catalog",
       "hidden": true,
-      "sha256": "2f43327f190b9863474bd13be6e2b11c9f8bb31064a22c05164c652c0f570d54",
-      "sizeBytes": 10133,
+      "sha256": "d05852fb879d088a5e57c88f81b144c3b6726d461bada050daaf6e5de88d2120",
+      "sizeBytes": 10123,
       "artifactPath": "products/brand-voice-engine.zip",
       "pluginPath": "plugins/brand-voice-engine",
       "pluginName": "apex-brand-voice-engine",
@@ -2163,8 +2177,8 @@
       "path": "plugins/brand-voice-engine/skills/brand-voice-engine/README.md",
       "sha256": "54144c77a6227d0753ac720623db5adbc8b76610bfdfe4454108c12b0ea5fe45",
       "sizeBytes": 2925,
-      "sourceSha256": "2a9f4285a662e1109d6736d8ee7e75486b6385ccb104d974ca2e82720c53ae2c",
-      "change": "install-step-fixed"
+      "sourceSha256": "54144c77a6227d0753ac720623db5adbc8b76610bfdfe4454108c12b0ea5fe45",
+      "change": "none"
     },
     {
       "productId": "brand-voice-engine",
