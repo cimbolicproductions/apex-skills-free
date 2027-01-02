@@ -4,7 +4,7 @@ This repository uses two licenses. Both permit personal and commercial use.
 
 | Material | License |
 | --- | --- |
-| The 54 skill products and packs with existing MIT declarations, including their support files and archived copies | [MIT](licenses/MIT.txt) |
+| The 55 skill products and packs with existing MIT declarations, including their support files and archived copies | [MIT](licenses/MIT.txt) |
 | The 13 legacy products listed in [LICENSE-NOTICE.md](LICENSE-NOTICE.md), including their extracted and archived copies | [Apex Personal and Commercial Use License 1.0](licenses/APEX-PERSONAL-COMMERCIAL.md) |
 | Newly authored packaging scripts, tests, plugin manifests and documentation | [MIT](licenses/MIT.txt) |
 

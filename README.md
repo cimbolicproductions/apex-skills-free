@@ -1,6 +1,6 @@
 # Apex Skills Free
 
-67 free AI skill files and packs for the Claude desktop app, claude.ai, Claude Code and Codex. Add a skill, then ask Claude to use it on your next task.
+68 free AI skill files and packs for the Claude desktop app, claude.ai, Claude Code, Codex and Gemini CLI. Add a skill, then ask Claude to use it on your next task.
 
 ## Use it in the Claude desktop app
 
@@ -22,7 +22,8 @@ Skills you add here also work in Cowork, and in Claude Code when you sign in wit
    - [anti-slop.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/anti-slop.zip): edit a draft that sounds like AI so it sounds like you.
    - [session-handoff.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/session-handoff.zip): save decisions, status and the next step before you end a session.
    - [seo-keyword-fix.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/seo-keyword-fix.zip): audit a website and plan keyword and on-page fixes.
-   - All 74 skills: [CATALOG.md](CATALOG.md).
+   - [prove-its-done.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/prove-its-done.zip): stop a coding agent from claiming a task is finished until it shows evidence.
+   - All 75 skills: [CATALOG.md](CATALOG.md).
 3. Open **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**, and pick the ZIP. Upload the ZIP as it is. Do not unzip it.
 
 ### Then use it
@@ -34,6 +35,10 @@ Ask for the task in plain words, for example: "Edit this draft so it sounds like
 Download a skill ZIP from [CATALOG.md](CATALOG.md), unzip it into the `.agents/skills` folder in your home folder, then restart Codex. Or give Codex the ZIP and ask:
 
 > Install this skill for future sessions. Keep its scripts, references and license together, then tell me how to use it.
+
+## Gemini CLI
+
+Download a skill ZIP from [CATALOG.md](CATALOG.md), unzip it, and place the skill folder in `~/.gemini/skills/` or in the project's `.gemini/skills/` folder. The `.agents/skills/` alias also works. In a session, run `/skills reload` and then `/skills list`.
 
 ## Claude Code in the terminal
 
@@ -50,9 +55,9 @@ Then use `/apex-anti-slop:anti-slop` with a draft. With GitHub SSH access set up
 
 | Folder | What it holds |
 |---|---|
-| [`desktop/`](desktop/) | One upload-ready ZIP for each of the 74 skills |
-| [`plugins/`](plugins/) | The same skills as 67 plugins, one per product, for the marketplace |
-| [`products/`](products/) | The 67 original downloads, unchanged except one corrected install line in Brand Voice Engine |
+| [`desktop/`](desktop/) | One upload-ready ZIP for each of the 75 skills |
+| [`plugins/`](plugins/) | The same skills as 68 plugins, one per product, for the marketplace |
+| [`products/`](products/) | The 67 original downloads, unchanged except one corrected install line in Brand Voice Engine, plus later added products such as Prove It's Done |
 
 [START-HERE.md](START-HERE.md) walks through a first skill. [CATALOG.md](CATALOG.md) lists every skill with its download links.
 
@@ -60,7 +65,7 @@ The install copies in `desktop/` and `plugins/` change only the name and descrip
 
 ## Files and licenses
 
-All products permit personal and commercial use. The 54 existing MIT products
+All products permit personal and commercial use. The 55 existing MIT products
 keep their MIT permissions. The other 13 use an Apex license that permits paid
 client work but prohibits reselling or repackaging the raw skill files. Each
 download includes its license. See [LICENSE.md](LICENSE.md) and

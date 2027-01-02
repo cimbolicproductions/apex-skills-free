@@ -1,10 +1,11 @@
-# All 67 skill files and packs
+# All 68 skill files and packs
 
-Each row is one product from the free bundle. Packs can contain several skills.
+Each row is one product from the free library. Packs can contain several skills.
 
 - **Claude desktop app or claude.ai:** download a skill from the Desktop upload column, then go to **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**. On Pro, Max, Team or Enterprise you can instead add the whole marketplace once. See [START HERE](START-HERE.md).
 - **Claude Code:** add this marketplace, then run `/plugin install <plugin>@apex-skills-free`.
-- **Original download:** the file from the Apex free bundle. The Brand Voice Engine download is corrected so its guide starts Claude Code with plain `claude`. The install copies add only the name and description fields the apps require.
+- **Codex and Gemini CLI:** download a skill ZIP, unzip it, and place the skill folder in `~/.agents/skills/` (Codex) or `~/.gemini/skills/` (Gemini CLI).
+- **Original download:** the file from the Apex free bundle, or a later added product. The Brand Voice Engine download is corrected so its guide starts Claude Code with plain `claude`. The install copies add only the name and description fields the apps require.
 
 | Product | Desktop upload | Claude Code plugin | Skills | Original download |
 | --- | --- | --- | --- | --- |
@@ -75,3 +76,4 @@ Each row is one product from the free bundle. Packs can contain several skills.
 | Long-tail Keyword Research | [seo-longtail-keywords.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/seo-longtail-keywords.zip) | `apex-seo-longtail-keywords` | [seo-longtail-keywords](plugins/seo-longtail-keywords/skills/seo-longtail-keywords/SKILL.md) | [seo-longtail-keywords.md](products/seo-longtail-keywords.md) |
 | Bing Places | [seo-bing-places.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/seo-bing-places.zip) | `apex-seo-bing-places` | [seo-bing-places](plugins/seo-bing-places/skills/seo-bing-places/SKILL.md) | [seo-bing-places.md](products/seo-bing-places.md) |
 | Search Console Analysis | [seo-search-console.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/seo-search-console.zip) | `apex-seo-search-console` | [seo-search-console](plugins/seo-search-console/skills/seo-search-console/SKILL.md) | [seo-search-console.md](products/seo-search-console.md) |
+| Prove It's Done | [prove-its-done.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/prove-its-done.zip) | `apex-prove-its-done` | [prove-its-done](plugins/prove-its-done/skills/prove-its-done/SKILL.md) | [prove-its-done.zip](products/prove-its-done.zip) |

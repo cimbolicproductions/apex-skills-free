@@ -1,6 +1,6 @@
 # Apex Skills
 
-Apex Skills brings 74 workflows into one Claude plugin. Use them to edit writing,
+Apex Skills brings 75 workflows into one Claude plugin. Use them to edit writing,
 research search demand, run a local service business, plan an app, sell through a
 marketplace, or work through appliance inspection and repair. Ask Claude for the
 task as you normally would, or choose the relevant skill by name.
@@ -41,7 +41,7 @@ The files retain their original terms. [LICENSE](LICENSE) carries MIT, and
 [LICENSE-APEX.md](LICENSE-APEX.md) carries the Apex Personal and Commercial Use
 License 1.0. The following list gives the applicable license by skill.
 
-### MIT (61 skills)
+### MIT (62 skills)
 
 - `aeo-and-geo`
 - `ai-handoff-brief-builder`
@@ -81,6 +81,7 @@ License 1.0. The following list gives the applicable license by skill.
 - `personal-operating-system-map`
 - `pr-review`
 - `project-context-captain`
+- `prove-its-done`
 - `reducer-lens`
 - `saas-activation-analytics`
 - `saas-aso`

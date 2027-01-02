@@ -1,6 +1,6 @@
 # Licenses and existing notices
 
-All 67 product files and packs are free for personal and commercial use under
+All 68 product files and packs are free for personal and commercial use under
 the licenses mapped in [LICENSE.md](LICENSE.md) and [PROVENANCE.json](PROVENANCE.json).
 The original downloads in `products/` keep their exact bytes, except the MIT
 Brand Voice Engine download, whose guide now starts Claude Code with plain
@@ -11,8 +11,8 @@ require, and each one carries its license.
 
 ## Existing MIT products
 
-The 54 products and packs with existing MIT declarations retain MIT. Their
-contents include 66 workflow files because some packs hold several workflows
+The 55 products and packs with existing MIT declarations retain MIT. Their
+contents include 67 workflow files because some packs hold several workflows
 and the AEO pack carries five related copies. The original AEO
 [LICENSE](plugins/aeo-and-geo/skills/aeo-and-geo/LICENSE) remains intact.
 
