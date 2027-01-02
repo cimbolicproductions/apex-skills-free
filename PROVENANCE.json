@@ -3,10 +3,14 @@
   "sourceUrl": "https://apexskills.dev/api/free-bundle",
   "sourceSha256": "536a4131061db25e84d4ffea4e44e29c312fb2bad09e1ab964a22d0d7eb2eff6",
   "sourceSizeBytes": 227133,
-  "productCount": 67,
-  "registeredWorkflowCount": 74,
+  "productCount": 68,
+  "sourceProductCount": 67,
+  "extraProducts": [
+    "prove-its-done"
+  ],
+  "registeredWorkflowCount": 75,
   "pathNormalization": "ZIP backslashes become forward slashes. Install copies place each skill in plugins/<product>/skills/<name>/ and pack-level files at the plugin root.",
-  "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+  "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. Extra products listed in extraProducts are newly authored and are not part of the pinned source ZIP. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
   "sourceCorrections": [
     {
       "product": "brand-voice-engine",
@@ -1511,6 +1515,27 @@
       "desktopArchives": [
         "desktop/seo-search-console.zip"
       ]
+    },
+    {
+      "id": "prove-its-done",
+      "title": "Prove It's Done",
+      "filename": "prove-its-done.zip",
+      "kind": "added",
+      "sha256": "d24b667bdbe6bd4d5565e439a5a3e76fa0e6bf50b7c914818fe5684cdcc4252d",
+      "sizeBytes": 11798,
+      "artifactPath": "products/prove-its-done.zip",
+      "pluginPath": "plugins/prove-its-done",
+      "pluginName": "apex-prove-its-done",
+      "license": "MIT",
+      "skillNames": [
+        "prove-its-done"
+      ],
+      "originalSkillNames": [
+        "prove-its-done"
+      ],
+      "desktopArchives": [
+        "desktop/prove-its-done.zip"
+      ]
     }
   ],
   "payloads": [
@@ -2395,6 +2420,24 @@
       "sizeBytes": 3844,
       "sourceSha256": "371c22c0c177a1db8726ef5eb9753ee7989b0175822c0847ab80cc5dc67fe9e1",
       "change": "none"
+    },
+    {
+      "productId": "prove-its-done",
+      "sourceMember": "README.md",
+      "path": "plugins/prove-its-done/README.md",
+      "sha256": "42e8fe7a0085b42fbed3f267c8ab9bfbbd60d0edc559a2f0678c46c03abdd22d",
+      "sizeBytes": 3204,
+      "sourceSha256": "42e8fe7a0085b42fbed3f267c8ab9bfbbd60d0edc559a2f0678c46c03abdd22d",
+      "change": "none"
+    },
+    {
+      "productId": "prove-its-done",
+      "sourceMember": "prove-its-done/SKILL.md",
+      "path": "plugins/prove-its-done/skills/prove-its-done/SKILL.md",
+      "sha256": "5ac1edf8d534a08c4f3cbb4ee3301fe87aa3bfce2a6ef40450e197705b63e2d5",
+      "sizeBytes": 8356,
+      "sourceSha256": "5ac1edf8d534a08c4f3cbb4ee3301fe87aa3bfce2a6ef40450e197705b63e2d5",
+      "change": "none"
     }
   ],
   "desktopArchives": [
@@ -2988,6 +3031,14 @@
       "path": "desktop/seo-search-console.zip",
       "sha256": "52a45324549cf8dafb6967249f6e512ad27a619b503c14c188109e1aa2373b90",
       "sizeBytes": 5242,
+      "files": 2
+    },
+    {
+      "skill": "prove-its-done",
+      "productId": "prove-its-done",
+      "path": "desktop/prove-its-done.zip",
+      "sha256": "0186ed2bff49315383611fb3d1cbd037eb51a75d6af8ef8c1d5575dbe86b160a",
+      "sizeBytes": 9738,
       "files": 2
     }
   ]

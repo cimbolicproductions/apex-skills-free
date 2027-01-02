@@ -1,6 +1,6 @@
 # Start with one skill
 
-67 free AI skill files and packs for the Claude desktop app, claude.ai, Claude Code and Codex. Pick one task, add the skill for it, and try it.
+68 free AI skill files and packs for the Claude desktop app, claude.ai, Claude Code, Codex and Gemini CLI. Pick one task, add the skill for it, and try it.
 
 ## 1. Pick your next task
 
@@ -10,7 +10,7 @@
 | End a work session with a clear handoff and a prompt to resume. | **Session Handoff** | [session-handoff.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/session-handoff.zip) |
 | Audit a website and plan keyword and on-page SEO fixes. | **Automated SEO Orchestrator** | [seo-keyword-fix.zip](https://github.com/cimbolicproductions/apex-skills-free/raw/main/desktop/seo-keyword-fix.zip) |
 
-Something else? [CATALOG.md](CATALOG.md) has all 74 skills.
+Something else? [CATALOG.md](CATALOG.md) has all 75 skills.
 
 ## 2. Add it to Claude
 
@@ -45,6 +45,8 @@ To pick a skill yourself, type `/` in the message box and choose it. Start the S
 
 **Codex.** Unzip the skill into the `.agents/skills` folder in your home folder, then restart Codex. Or give Codex the ZIP and ask it to install the skill and keep its files together.
 
+**Gemini CLI.** Unzip the skill into `~/.gemini/skills/` or the project's `.gemini/skills/` folder, then run `/skills reload`.
+
 **Claude Code in the terminal.** Skills you add in the desktop app sync to Claude Code when you sign in with the same account. To use the terminal instead:
 
 ```text
@@ -64,7 +66,7 @@ Install only the one you need, then run it with your task:
 
 ## Keep the files together
 
-Some skills come with scripts, references or templates. Each ZIP in [`desktop/`](desktop/) already holds everything its skill needs plus its license, so upload or unzip the whole ZIP. [`products/`](products/) keeps the 67 original downloads unchanged, except one corrected install line in Brand Voice Engine.
+Some skills come with scripts, references or templates. Each ZIP in [`desktop/`](desktop/) already holds everything its skill needs plus its license, so upload or unzip the whole ZIP. [`products/`](products/) keeps the 67 original downloads unchanged, except one corrected install line in Brand Voice Engine, plus later added products.
 
 All products permit personal and commercial use. Existing MIT products retain
 their MIT permissions; 13 legacy products use an Apex license that permits

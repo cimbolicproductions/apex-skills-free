@@ -1,0 +1,10 @@
+{
+  "name": "apex-prove-its-done",
+  "displayName": "Prove It's Done",
+  "version": "1.1.1",
+  "description": "Stop a coding agent from claiming a task is finished until it shows evidence. Use when Claude Code says done but did not test, when you need to make Claude Code verify its work, when Codex should verify changes before commit, or when an AI agent reports false success. Requires a real-world success measure, real checks including a cold start, proof that a check can fail, no mock writes to production, a separate diff review, and an evidence table that marks anything unproven as UNVERIFIED.",
+  "author": {
+    "name": "Apex Skills"
+  },
+  "license": "MIT"
+}

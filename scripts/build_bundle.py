@@ -23,8 +23,19 @@ SOURCE_SHA256 = "536a4131061db25e84d4ffea4e44e29c312fb2bad09e1ab964a22d0d7eb2eff
 SOURCE_URL = "https://apexskills.dev/api/free-bundle"
 SOURCE_FILE = "source/Apex-Skills-Free-Bundle.zip"
 REPO_URL = "https://github.com/cimbolicproductions/apex-skills-free"
-PRODUCT_COUNT = 67
+SOURCE_PRODUCT_COUNT = 67
 PLUGIN_VERSION = "1.1.1"
+# Newly authored free products that are not in the pinned source ZIP.
+# products/ keeps the 67 original artifacts byte for byte; extras live beside them.
+EXTRA_PRODUCTS = (
+    {
+        "id": "prove-its-done",
+        "title": "Prove It's Done",
+        "filename": "prove-its-done.zip",
+        "kind": "added",
+    },
+)
+PRODUCT_COUNT = SOURCE_PRODUCT_COUNT + len(EXTRA_PRODUCTS)
 APEX_LICENSE = "LicenseRef-Apex-Personal-Commercial-1.0"
 LEGACY_PRODUCTS = frozenset({
     "browser-automation", "project-closeout", "upwork-hunter", "website-landlord",
@@ -258,10 +269,22 @@ def prepare(source):
     original = read_archive(source)
     manifest = json.loads(original["MANIFEST.json"])
     artifacts = manifest["artifacts"]
-    require(manifest["downloadCount"] == len(artifacts) == PRODUCT_COUNT, "Wrong product count")
-    require(len({a["id"] for a in artifacts}) == PRODUCT_COUNT, "Duplicate product ID")
+    require(manifest["downloadCount"] == len(artifacts) == SOURCE_PRODUCT_COUNT, "Wrong product count")
+    require(len({a["id"] for a in artifacts}) == SOURCE_PRODUCT_COUNT, "Duplicate product ID")
     require(set(original) == {"README.md", "MANIFEST.json", *(a["filename"] for a in artifacts)}, "Unexpected source membership")
     require(digest(original["README.md"]) == manifest["readmeSha256"], "Source README hash differs")
+    extras = []
+    for extra in EXTRA_PRODUCTS:
+        filename = extra["filename"]
+        require(safe_member(filename) == filename and "/" not in filename, "Invalid extra product filename")
+        path = ROOT / "products" / filename
+        require(path.is_file() and not path.is_symlink(), f"Missing extra product: {filename}")
+        data = path.read_bytes()
+        extras.append({**extra, "sha256": digest(data), "sizeBytes": len(data)})
+        original[filename] = data
+    artifacts = list(artifacts) + extras
+    require(len(artifacts) == PRODUCT_COUNT, "Wrong product count after extras")
+    require(len({a["id"] for a in artifacts}) == PRODUCT_COUNT, "Duplicate product ID")
     generated = {SOURCE_FILE: source, "source/MANIFEST.json": original["MANIFEST.json"]}
     plugins = []
     products = []
@@ -270,13 +293,14 @@ def prepare(source):
     all_skills = set()
     applied_fixes = set()
     catalog = [
-        "# All 67 skill files and packs",
+        "# All 68 skill files and packs",
         "",
-        "Each row is one product from the free bundle. Packs can contain several skills.",
+        "Each row is one product from the free library. Packs can contain several skills.",
         "",
         "- **Claude desktop app or claude.ai:** download a skill from the Desktop upload column, then go to **Customize > Skills**, click **+**, choose **Create skill**, then **Upload a skill**. On Pro, Max, Team or Enterprise you can instead add the whole marketplace once. See [START HERE](START-HERE.md).",
         "- **Claude Code:** add this marketplace, then run `/plugin install <plugin>@apex-skills-free`.",
-        "- **Original download:** the file from the Apex free bundle. The Brand Voice Engine download is corrected so its guide starts Claude Code with plain `claude`. The install copies add only the name and description fields the apps require.",
+        "- **Codex and Gemini CLI:** download a skill ZIP, unzip it, and place the skill folder in `~/.agents/skills/` (Codex) or `~/.gemini/skills/` (Gemini CLI).",
+        "- **Original download:** the file from the Apex free bundle, or a later added product. The Brand Voice Engine download is corrected so its guide starts Claude Code with plain `claude`. The install copies add only the name and description fields the apps require.",
         "",
         "| Product | Desktop upload | Claude Code plugin | Skills | Original download |",
         "| --- | --- | --- | --- | --- |",
@@ -408,7 +432,7 @@ def prepare(source):
     require(isinstance(description, str) and 0 < len(description) <= 500, "Invalid bundle description")
     plugins.append({"name": manifest["name"], "source": f"./{bundle_dir}", "description": description})
     generated.update({f"{bundle_dir}/{relative}": content for relative, content in bundle_payloads.items()})
-    generated[".claude-plugin/marketplace.json"] = json_bytes({"name": "apex-skills-free", "owner": {"name": "Apex Skills"}, "metadata": {"description": "67 free AI agent skill files and packs, plus the all-in-one Apex Skills plugin", "version": PLUGIN_VERSION}, "plugins": plugins})
+    generated[".claude-plugin/marketplace.json"] = json_bytes({"name": "apex-skills-free", "owner": {"name": "Apex Skills"}, "metadata": {"description": "68 free AI agent skill files and packs, plus the all-in-one Apex Skills plugin", "version": PLUGIN_VERSION}, "plugins": plugins})
     generated["CATALOG.md"] = ("\n".join(catalog) + "\n").encode("utf-8")
     generated["PROVENANCE.json"] = json_bytes({
         "formatVersion": 2,
@@ -416,9 +440,11 @@ def prepare(source):
         "sourceSha256": SOURCE_SHA256,
         "sourceSizeBytes": len(source),
         "productCount": PRODUCT_COUNT,
+        "sourceProductCount": SOURCE_PRODUCT_COUNT,
+        "extraProducts": [extra["id"] for extra in EXTRA_PRODUCTS],
         "registeredWorkflowCount": len(all_skills),
         "pathNormalization": "ZIP backslashes become forward slashes. Install copies place each skill in plugins/<product>/skills/<name>/ and pack-level files at the plugin root.",
-        "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
+        "installChanges": "products/ holds the original bytes, except corrections listed in sourceCorrections, whose original hashes are kept there as history. Extra products listed in extraProducts are newly authored and are not part of the pinned source ZIP. In install copies, frontmatter-added means a name, description and license header was placed before the unchanged original text; name-changed and description-shortened edit only that one frontmatter line; install-step-fixed replaces one install line in a guide (CONTENT_FIXES in scripts/build_bundle.py). Every other file keeps its source bytes (sourceSha256).",
         "sourceCorrections": SOURCE_CORRECTIONS,
         "products": products,
         "payloads": payloads,
@@ -466,7 +492,7 @@ def make_zip(root, target):
     # Exact public file roots prevent QA, config and local review notes leaking.
     generated = prepare((root / SOURCE_FILE).read_bytes())
     verify_tree(root, generated)
-    maintained = {"README.md", "START-HERE.md", "LICENSE.md", "LICENSE-NOTICE.md", "licenses/MIT.txt", "licenses/APEX-PERSONAL-COMMERCIAL.md", "AGENTS.md", ".gitignore", ".gitattributes", "scripts/build_bundle.py", "tests/test_bundle_safety.py"}
+    maintained = {"README.md", "START-HERE.md", "LICENSE.md", "LICENSE-NOTICE.md", "licenses/MIT.txt", "licenses/APEX-PERSONAL-COMMERCIAL.md", "AGENTS.md", ".gitignore", ".gitattributes", "scripts/build_bundle.py", "tests/test_bundle_safety.py", "tests/test_prove_its_done.py"}
     names = set(generated) | maintained
     files = []
     for name in names:

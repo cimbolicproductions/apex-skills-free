@@ -68,7 +68,7 @@ class BundleSafety(unittest.TestCase):
             root.mkdir()
             generated = bundle.prepare((bundle.ROOT / bundle.SOURCE_FILE).read_bytes())
             bundle.write_generated(root, generated)
-            for name in ("README.md", "START-HERE.md", "LICENSE.md", "LICENSE-NOTICE.md", "licenses/MIT.txt", "licenses/APEX-PERSONAL-COMMERCIAL.md", "AGENTS.md", ".gitignore", ".gitattributes", "scripts/build_bundle.py", "tests/test_bundle_safety.py"):
+            for name in ("README.md", "START-HERE.md", "LICENSE.md", "LICENSE-NOTICE.md", "licenses/MIT.txt", "licenses/APEX-PERSONAL-COMMERCIAL.md", "AGENTS.md", ".gitignore", ".gitattributes", "scripts/build_bundle.py", "tests/test_bundle_safety.py", "tests/test_prove_its_done.py"):
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"public")
@@ -98,7 +98,7 @@ class AppCompatibility(unittest.TestCase):
 
     def test_every_skill_meets_app_rules(self):
         skills = [p for p in self.generated if re.fullmatch(r"plugins/[^/]+/skills/[^/]+/SKILL\.md", p)]
-        self.assertEqual(len(skills), 74)
+        self.assertEqual(len(skills), 75)
         for path in skills:
             with self.subTest(path=path):
                 fields = bundle.frontmatter_fields(self.generated[path])
@@ -146,7 +146,7 @@ class AppCompatibility(unittest.TestCase):
 
     def test_desktop_zips_hold_one_skill_folder(self):
         archives = self.provenance["desktopArchives"]
-        self.assertEqual(len(archives), 74)
+        self.assertEqual(len(archives), 75)
         plugin_paths = {p["id"]: p["pluginPath"] for p in self.provenance["products"]}
         for entry in archives:
             name = entry["skill"]
@@ -193,7 +193,7 @@ class AppCompatibility(unittest.TestCase):
             if path.startswith(prefix + "skills/")
         }
         self.assertEqual(bundle_skills, source_skills)
-        self.assertEqual(sum(path.count("/") == 2 and path.endswith("/SKILL.md") for path in bundle_skills), 74)
+        self.assertEqual(sum(path.count("/") == 2 and path.endswith("/SKILL.md") for path in bundle_skills), 75)
 
     def test_each_directory_plugin_has_a_readable_listing_and_license(self):
         market = json.loads(self.generated[".claude-plugin/marketplace.json"])
